@@ -1,0 +1,9 @@
+name: SafeJoinPlugin
+version: '${project.version}'
+main: cat.nyaa.safejoin.SafeJoinPlugin
+api-version: 1.18
+authors: [ ReinWD ]
+description: save player from dangerous situations.
+commands:
+  safejoin:
+    description: NyaaMailer main command

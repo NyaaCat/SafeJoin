@@ -1,0 +1,7 @@
+language: en_US
+safeLocation:
+  world: World
+  x: 0
+  y: 64
+  z: 0
+

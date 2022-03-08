@@ -1,0 +1,5 @@
+command:
+  set:
+    success: '&a成功设置安全坐标为 %s: %.2f, %.2f, %.2f'
+message:
+  teleport: '&c当前位置不安全喵！已经将您传送至安全的位置了喵'
