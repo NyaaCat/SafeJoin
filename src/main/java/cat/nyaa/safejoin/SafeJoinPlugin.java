@@ -18,6 +18,8 @@ public class SafeJoinPlugin extends JavaPlugin {
         SingletonLoader.load(this);
         i18n = I18n.getInstance();
         safeJoinCommands = new SafeJoinCommands(this, i18n);
+        plugin.getCommand("safejoin").setExecutor(safeJoinCommands);
+        plugin.getServer().getPluginManager().registerEvents(SafeJoinCore.getInstance(), this);
         this.config = getSafeJoinConfig();
     }
 

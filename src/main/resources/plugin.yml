@@ -2,7 +2,9 @@ name: SafeJoinPlugin
 version: '${project.version}'
 main: cat.nyaa.safejoin.SafeJoinPlugin
 api-version: 1.18
+depend: [ NyaaCore ]
 authors: [ ReinWD ]
+website: "https://github.com/NyaaCat/SafeJoin"
 description: save player from dangerous situations.
 commands:
   safejoin:
