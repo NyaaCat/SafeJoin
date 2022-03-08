@@ -2,8 +2,10 @@ package cat.nyaa.safejoin;
 
 import cat.nyaa.nyaacore.LanguageRepository;
 import cat.nyaa.safejoin.util.load.ISingleton;
+import cat.nyaa.safejoin.util.load.Loadable;
 import org.bukkit.plugin.Plugin;
 
+@Loadable
 public class I18n extends LanguageRepository implements ISingleton {
     private static I18n INSTANCE;
     private I18n(){

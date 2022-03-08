@@ -1,4 +1,4 @@
-name: SafeJoinPlugin
+name: SafeJoin
 version: '${project.version}'
 main: cat.nyaa.safejoin.SafeJoinPlugin
 api-version: 1.18
