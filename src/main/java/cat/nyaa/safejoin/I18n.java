@@ -39,6 +39,7 @@ public class I18n extends LanguageRepository implements ISingleton {
     @Override
     public boolean load(Plugin plugin) throws Exception {
         this.plugin = plugin;
+        this.load();
         return true;
     }
 

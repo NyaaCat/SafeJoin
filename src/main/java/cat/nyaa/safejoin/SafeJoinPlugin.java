@@ -1,13 +1,17 @@
 package cat.nyaa.safejoin;
 
+import cat.nyaa.safejoin.util.load.ISingleton;
 import cat.nyaa.safejoin.util.load.SingletonLoader;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.Map;
 
 public class SafeJoinPlugin extends JavaPlugin {
     private static SafeJoinPlugin plugin;
     private SafeJoinConfig config;
     private I18n i18n;
     private SafeJoinCommands safeJoinCommands;
+    Map<Class<?>, ISingleton> singletonMap;
 
     public SafeJoinPlugin(){
     }
@@ -15,7 +19,7 @@ public class SafeJoinPlugin extends JavaPlugin {
     @Override
     public void onEnable(){
         SafeJoinPlugin.plugin = this;
-        SingletonLoader.load(this);
+        singletonMap = SingletonLoader.load(this);
         i18n = I18n.getInstance();
         safeJoinCommands = new SafeJoinCommands(this, i18n);
         plugin.getCommand("safejoin").setExecutor(safeJoinCommands);
@@ -36,7 +40,11 @@ public class SafeJoinPlugin extends JavaPlugin {
         return config;
     }
 
-    public void onReload() {
+    public void onReload() throws Exception {
+        for (ISingleton iSingleton : singletonMap.values()) {
+            iSingleton.unload(plugin);
+            iSingleton.load(plugin);
+        }
         loadConfig();
     }
 }

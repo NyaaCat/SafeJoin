@@ -32,8 +32,13 @@ public class SafeJoinCommands extends CommandReceiver {
 
     @SubCommand("reload")
     public void onReload(CommandSender sender, Arguments arguments){
-        ((SafeJoinPlugin) plugin).onReload();
-        new Message("[SafeJoinPlugin] &areloaded config.").send(sender);
+        try {
+            ((SafeJoinPlugin) plugin).onReload();
+            new Message("[SafeJoinPlugin] &areloaded config.").send(sender);
+        } catch (Exception e) {
+            e.printStackTrace();
+            new Message("[SafeJoinPlugin] &creloaded failed.").send(sender);
+        }
     }
 
     @SubCommand("enable")
