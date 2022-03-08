@@ -3,3 +3,5 @@ command:
     success: '&asuccessfully set safe location at %s: %.2f, %.2f, %.2f'
 message:
   teleport: '&cunsafe place detected! teleporting you to safe place.'
+  load:
+    invalid_location: '&cinvalid location[%s,%.2f,%.2f,%.2f].'
