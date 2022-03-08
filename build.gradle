@@ -19,7 +19,7 @@ ext.jdDirectory = System.env.JAVADOCS_DIR == null ? null               : "$Syste
 
 group = 'cat.nyaa'
 archivesBaseName = "${project.name}-mc$minecraftVer"
-project.version="1.0.0-SNAPSHOT-$buildNumber"
+project.version="1.0.0-$buildNumber-SNAPSHOT"
 
 repositories {
     mavenCentral()
