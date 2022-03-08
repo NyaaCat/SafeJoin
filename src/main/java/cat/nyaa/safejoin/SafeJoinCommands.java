@@ -1,6 +1,7 @@
 package cat.nyaa.safejoin;
 
 import cat.nyaa.nyaacore.ILocalizer;
+import cat.nyaa.nyaacore.Message;
 import cat.nyaa.nyaacore.cmdreceiver.Arguments;
 import cat.nyaa.nyaacore.cmdreceiver.BadCommandException;
 import cat.nyaa.nyaacore.cmdreceiver.CommandReceiver;
@@ -9,6 +10,7 @@ import org.bukkit.Location;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
+import org.bukkit.plugin.PluginBase;
 
 public class SafeJoinCommands extends CommandReceiver {
     Plugin plugin;
@@ -25,6 +27,24 @@ public class SafeJoinCommands extends CommandReceiver {
             handleCurrentLocation(sender, arguments);
         }else {
             throw new BadCommandException();
+        }
+    }
+
+    @SubCommand("reload")
+    public void onReload(CommandSender sender, Arguments arguments){
+        ((SafeJoinPlugin) plugin).onReload();
+        new Message("[SafeJoinPlugin] &areloaded config.").send(sender);
+    }
+
+    @SubCommand("enable")
+    public void onEnable(CommandSender sender, Arguments arguments){
+        SafeJoinConfig safeJoinConfig = ((SafeJoinPlugin) plugin).getSafeJoinConfig();
+        safeJoinConfig.setEnabled(!safeJoinConfig.isEnabled());
+        safeJoinConfig.save();
+        if (safeJoinConfig.isEnabled()){
+            new Message("[SafeJoinPlugin] &aplugin enabled.").send(sender);
+        }else {
+            new Message("[SafeJoinPlugin] &cplugin disabled.").send(sender);
         }
     }
 

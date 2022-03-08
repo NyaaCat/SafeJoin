@@ -20,8 +20,8 @@ public class I18n extends LanguageRepository implements ISingleton {
 
     private Plugin plugin;
 
-    public String format(String template, Object... args){
-        return getFormatted(template, args);
+    public static String format(String template, Object... args){
+        return getInstance().getFormatted(template, args);
     }
 
     @Override

@@ -13,6 +13,8 @@ public class SafeJoinConfig extends PluginConfigure {
 
     @Serializable
     private String language;
+    @Serializable
+    private boolean enabled = false;
     @Serializable(name = "safeLocation.world")
     private String world;
     @Serializable(name = "safeLocation.x")
@@ -21,6 +23,14 @@ public class SafeJoinConfig extends PluginConfigure {
     private double y;
     @Serializable(name = "safeLocation.z")
     private double z;
+
+    public boolean isEnabled() {
+        return enabled;
+    }
+
+    public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
+    }
 
     public String getLanguage() {
         return language;

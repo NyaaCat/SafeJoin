@@ -35,4 +35,8 @@ public class SafeJoinPlugin extends JavaPlugin {
         config.load();
         return config;
     }
+
+    public void onReload() {
+        loadConfig();
+    }
 }

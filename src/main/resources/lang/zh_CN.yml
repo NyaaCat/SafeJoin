@@ -3,3 +3,5 @@ command:
     success: '&a成功设置安全坐标为 %s: %.2f, %.2f, %.2f'
 message:
   teleport: '&c当前位置不安全喵！已经将您传送至安全的位置了喵'
+  load:
+    invalid_location: '&c无效的位置[%s,%.2f,%.2f,%.2f],传送功能暂时禁用。'

@@ -19,6 +19,7 @@ import java.util.List;
 @Loadable
 public class SafeJoinCore implements Listener, ISingleton {
     private static SafeJoinCore INSTANCE;
+    private static SafeJoinPlugin plugin;
 
     private SafeJoinCore(){
 
@@ -35,22 +36,28 @@ public class SafeJoinCore implements Listener, ISingleton {
         return INSTANCE;
     }
 
-    private Location safeLocation;
     private List<ICriteria> criterias = new ArrayList<>();
 
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent playerJoinEvent){
         Player p = playerJoinEvent.getPlayer();
+        if (!plugin.getSafeJoinConfig().isEnabled()){
+            return;
+        }
         if (criterias.stream().anyMatch(iCriteria -> iCriteria.matches(p))) {
+            Location safeLocation = loadSafeLocation(plugin);
+            if (safeLocation == null){
+                return;
+            }
             p.teleport(safeLocation);
-            new Message(I18n.getInstance().format("message.teleport")).send(p);
+            new Message(I18n.format("message.teleport")).send(p);
         }
     }
 
     @Override
     public boolean load(Plugin plugin) throws Exception {
+        SafeJoinCore.plugin = (SafeJoinPlugin) plugin;
         this.criterias = loadCriterias(plugin);
-        this.safeLocation = loadSafeLocation(plugin);
         return true;
     }
 
@@ -59,7 +66,9 @@ public class SafeJoinCore implements Listener, ISingleton {
         SafeJoinConfig config = plugin1.getSafeJoinConfig();
         World world = plugin.getServer().getWorld(config.getWorld());
         if (world == null){
-            throw new RuntimeException("world: \"" + config.getWorld() + "\" is not existed");
+            new Message(I18n.format("message.load.invalid_location", config.getWorld(), config.getX(), config.getY(), config.getZ()))
+                    .send(plugin.getServer().getConsoleSender());
+            return null;
         }
         return new Location(world, config.getX(), config.getY(), config.getZ());
     }

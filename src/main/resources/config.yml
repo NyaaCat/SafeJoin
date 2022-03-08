@@ -1,7 +1,7 @@
 language: en_US
+enabled: false
 safeLocation:
-  world: World
+  world: change-me-first
   x: 0
   y: 64
   z: 0
-
