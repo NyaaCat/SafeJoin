@@ -11,14 +11,15 @@ plugins {
     id 'maven-publish'
 }
 def minecraftVer = "1.18.2"
-group = 'cat.nyaa'
-archivesBaseName = "${project.name}-mc$minecraftVer"
-project.version="1.0.0-SNAPSHOT"
 
 // Suppiled by Jenkins
-ext.buildNumber = System.env.BUILD_NUMBER == null ? "x"                : "$System.env.BUILD_NUMBER"
+ext.buildNumber = System.env.BUILD_NUMBER == null ? "0"                : "$System.env.BUILD_NUMBER"
 ext.mavenDirectory = System.env.MAVEN_DIR == null ? "$projectDir/repo" : "$System.env.MAVEN_DIR"
 ext.jdDirectory = System.env.JAVADOCS_DIR == null ? null               : "$System.env.JAVADOCS_DIR"
+
+group = 'cat.nyaa'
+archivesBaseName = "${project.name}-mc$minecraftVer"
+project.version="1.0.0-SNAPSHOT-$buildNumber"
 
 repositories {
     mavenCentral()
