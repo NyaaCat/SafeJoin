@@ -2,6 +2,9 @@ pipeline {
     agent any
     stages {
         stage('Build') {
+            tools {
+                jdk "jdk17"
+            }
             steps {
                 sh './gradlew build'
 
