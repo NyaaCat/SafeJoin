@@ -48,13 +48,13 @@ dependencies {
 }
 
 java {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(17))
+    toolchain.languageVersion.set(JavaLanguageVersion.of(21))
 }
 
 compileJava {
     options.compilerArgs += ["-Xlint:deprecation"]
     options.encoding = 'UTF-8'
-    options.release.set(17)
+    options.release.set(21)
 }
 
 tasks.named('test') {
