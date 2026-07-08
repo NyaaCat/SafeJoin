@@ -8,4 +8,12 @@ website: "https://github.com/NyaaCat/SafeJoin"
 description: save player from dangerous situations.
 commands:
   safejoin:
-    description: NyaaMailer main command
+    description: SafeJoin main command
+
+permissions:
+  safejoin.admin:
+    description: SafeJoin admin command permission
+    default: op
+  safejoin.bypass:
+    description: SafeJoin bypass listener check permission
+    default: false

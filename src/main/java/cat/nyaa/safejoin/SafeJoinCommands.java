@@ -7,8 +7,10 @@ import cat.nyaa.nyaacore.cmdreceiver.BadCommandException;
 import cat.nyaa.nyaacore.cmdreceiver.CommandReceiver;
 import cat.nyaa.nyaacore.cmdreceiver.SubCommand;
 import org.bukkit.Location;
+import org.bukkit.NamespacedKey;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.PluginBase;
 
@@ -19,7 +21,7 @@ public class SafeJoinCommands extends CommandReceiver {
         this.plugin = plugin;
     }
 
-    @SubCommand("set")
+    @SubCommand(value = "set", permission = "safejoin.admin")
     public void onSet(CommandSender sender, Arguments arguments){
         if (arguments.remains() == 4){
             handleAbsoluteLocation(sender, arguments);
@@ -30,7 +32,7 @@ public class SafeJoinCommands extends CommandReceiver {
         }
     }
 
-    @SubCommand("reload")
+    @SubCommand(value = "reload", permission = "safejoin.admin")
     public void onReload(CommandSender sender, Arguments arguments){
         try {
             ((SafeJoinPlugin) plugin).onReload();
@@ -41,8 +43,8 @@ public class SafeJoinCommands extends CommandReceiver {
         }
     }
 
-    @SubCommand("enable")
-    public void onEnable(CommandSender sender, Arguments arguments){
+    @SubCommand(value = "plugintoggle", permission = "safejoin.admin")
+    public void onPluginToggle(CommandSender sender, Arguments arguments){
         SafeJoinConfig safeJoinConfig = ((SafeJoinPlugin) plugin).getSafeJoinConfig();
         safeJoinConfig.setEnabled(!safeJoinConfig.isEnabled());
         safeJoinConfig.save();
@@ -52,6 +54,21 @@ public class SafeJoinCommands extends CommandReceiver {
             new Message("[SafeJoinPlugin] &cplugin disabled.").send(sender);
         }
     }
+
+    @SubCommand(value = "toggle")
+    public void onToggle(CommandSender sender, Arguments arguments){
+        Player player = asPlayer(sender);
+        NamespacedKey key = new NamespacedKey(plugin, "safejoin");
+        boolean current = player.getPersistentDataContainer().getOrDefault(key, PersistentDataType.BOOLEAN, true);
+        boolean next = !current;
+        player.getPersistentDataContainer().set(key, PersistentDataType.BOOLEAN, next);
+        if (next){
+            new Message("[SafeJoinPlugin] &asafejoin enabled for you.").send(player);
+        }else {
+            new Message("[SafeJoinPlugin] &csafejoin disabled for you.").send(player);
+        }
+    }
+
 
     private void handleCurrentLocation(CommandSender sender, Arguments arguments) {
         Player player = asPlayer(sender);

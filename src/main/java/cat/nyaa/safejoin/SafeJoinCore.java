@@ -6,11 +6,13 @@ import cat.nyaa.safejoin.criteria.ICriteria;
 import cat.nyaa.safejoin.util.load.ISingleton;
 import cat.nyaa.safejoin.util.load.Loadable;
 import org.bukkit.Location;
+import org.bukkit.NamespacedKey;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 
 import java.util.ArrayList;
@@ -42,6 +44,14 @@ public class SafeJoinCore implements Listener, ISingleton {
     public void onPlayerJoin(PlayerJoinEvent playerJoinEvent){
         Player p = playerJoinEvent.getPlayer();
         if (!plugin.getSafeJoinConfig().isEnabled()){
+            return;
+        }
+        if (p.hasPermission("safejoin.bypass")) {
+            return;
+        }
+        NamespacedKey key = new NamespacedKey(plugin, "safejoin");
+        Boolean enabled = p.getPersistentDataContainer().get(key, PersistentDataType.BOOLEAN);
+        if (enabled != null && !enabled) {
             return;
         }
         if (criterias.stream().anyMatch(iCriteria -> iCriteria.matches(p))) {
