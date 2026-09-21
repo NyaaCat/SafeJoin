@@ -10,7 +10,10 @@ plugins {
     id 'java'
     id 'maven-publish'
 }
-def minecraftVer = "1.21.11"
+// Paper coordinates for Minecraft/Pewpew 26.2, discovered from official metadata.
+def minecraftVer = "26.2"
+def paperApiVersion = "26.2.build.123-stable"
+def pluginApiVersion = "26.2"
 
 // Suppiled by Jenkins
 ext.buildNumber = System.env.BUILD_NUMBER == null ? "0"                : "$System.env.BUILD_NUMBER"
@@ -18,8 +21,11 @@ ext.mavenDirectory = System.env.MAVEN_DIR == null ? "$projectDir/repo" : "$Syste
 ext.jdDirectory = System.env.JAVADOCS_DIR == null ? null               : "$System.env.JAVADOCS_DIR"
 
 group = 'cat.nyaa'
-archivesBaseName = "${project.name}"
-project.version="1.0.0-$buildNumber-SNAPSHOT"
+// Gradle 9 removed the project-level archivesBaseName property.
+base {
+    archivesName = "${project.name}"
+}
+project.version="1.1.0-$buildNumber-SNAPSHOT"
 
 repositories {
     mavenCentral()
@@ -32,12 +38,12 @@ repositories {
 }
 
 dependencies {
-    compileOnly "io.papermc.paper:paper-api:$minecraftVer-R0.1-SNAPSHOT"
+    compileOnly "io.papermc.paper:paper-api:$paperApiVersion"
     // other nyaa plugins
     if (gradle.hasProperty("useLocalDependencies") && gradle.useLocalDependencies) {
         compileOnly project(":NyaaCore")
     } else {
-        compileOnly('cat.nyaa:nyaacore:9.10')
+        compileOnly('cat.nyaa:nyaacore:9.12')
     }
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.7.1'
@@ -48,13 +54,22 @@ dependencies {
 }
 
 java {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(21))
+    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
 }
 
 compileJava {
     options.compilerArgs += ["-Xlint:deprecation"]
     options.encoding = 'UTF-8'
-    options.release.set(21)
+    options.release.set(25)
+}
+
+// plugin.yml carried a literal ${project.version} / hard-coded api-version because the
+// resources were never filtered: the shipped descriptor said "${project.version}" while
+// the jar file name said 1.0.0-5-SNAPSHOT.
+processResources {
+    filesMatching("**/plugin.yml") {
+        expand 'project': [version: project.version.toString()], 'apiVersion': pluginApiVersion
+    }
 }
 
 tasks.named('test') {

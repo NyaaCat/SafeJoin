@@ -1,7 +1,7 @@
 name: SafeJoin
 version: '${project.version}'
 main: cat.nyaa.safejoin.SafeJoinPlugin
-api-version: 1.18
+api-version: ${apiVersion}
 depend: [ NyaaCore ]
 authors: [ ReinWD ]
 website: "https://github.com/NyaaCat/SafeJoin"
